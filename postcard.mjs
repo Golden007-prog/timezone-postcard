@@ -30,11 +30,22 @@ export function localTime(instant,zone) {
   validZone(zone);
   const parts = new Intl.DateTimeFormat("en-GB",{
     calendar:"gregory",numberingSystem:"latn",timeZone:zone,
-    weekday:"short",year:"numeric",month:"2-digit",day:"2-digit",
-    hour:"2-digit",minute:"2-digit",hourCycle:"h23",timeZoneName:"longOffset"
+    year:"numeric",month:"2-digit",day:"2-digit",
+    hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"
   }).formatToParts(time);
   const p=Object.fromEntries(parts.map(v=>[v.type,v.value]));
-  return {zone,date:p.year+"-"+p.month+"-"+p.day,weekday:p.weekday,clock:p.hour+":"+p.minute,offset:p.timeZoneName.replace("GMT","UTC")};
+  // Interpret the projected wall clock as UTC to measure its signed displacement.
+  const civil=Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second);
+  const seconds=(civil-time.getTime())/1000;
+  const magnitude=Math.abs(seconds);
+  const digits=value=>String(value).padStart(2,"0");
+  let offset="UTC";
+  if (seconds!==0) {
+    offset+=(seconds<0?"-":"+")+digits(Math.floor(magnitude/3600))+":"+digits(Math.floor(magnitude/60)%60);
+    if (magnitude%60) offset+=":"+digits(magnitude%60);
+  }
+  const weekday=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][new Date(civil).getUTCDay()];
+  return {zone,date:p.year+"-"+p.month+"-"+p.day,weekday,clock:p.hour+":"+p.minute,offset};
 }
 export function postcardText(input) {
   const card=validateCard(input);

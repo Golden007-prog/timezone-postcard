@@ -25,6 +25,16 @@ test("spring change jumps over the missing local hour",()=>{
   assert.equal(localTime("2024-03-10T06:59Z",zone).clock,"01:59");
   assert.equal(localTime("2024-03-10T07:00Z",zone).clock,"03:00");
 });
+test("zero-offset zones share one spelling; date-line crossings keep their signed offsets",()=>{
+  const instant="2024-12-14T13:09Z";
+  for(const zone of ["UTC","Etc/GMT-0","Etc/GMT+0","Europe/London"]) {
+    assert.equal(localTime(instant,zone).offset,"UTC");
+  }
+  const east=localTime(instant,"Pacific/Kiritimati");
+  assert.deepEqual([east.date,east.weekday,east.clock,east.offset],["2024-12-15","Sun","03:09","UTC+14:00"]);
+  const west=localTime("2024-12-14T03:09Z","Pacific/Pago_Pago");
+  assert.deepEqual([west.date,west.weekday,west.clock,west.offset],["2024-12-13","Fri","16:09","UTC-11:00"]);
+});
 test("rejects invalid dates, zone guessing, duplicated fields, and multiline titles",()=>{
   for(const val of ["2023-02-29T12:00Z","2024-01-10T24:00Z","2024-05-10T12:00","0000-01-10T12:00Z"])assert.throws(()=>parseInstant(val));
   for(const zones of [[],["America/Invalid"],["EST"],["+01:00"],["UTC","UTC"]])assert.throws(()=>validateCard({...fixtures[0],zones}));
