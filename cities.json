@@ -1,0 +1,86 @@
+[
+  {
+    "name": "Accra",
+    "zone": "Africa/Accra"
+  },
+  {
+    "name": "Adelaide",
+    "zone": "Australia/Adelaide"
+  },
+  {
+    "name": "Auckland",
+    "zone": "Pacific/Auckland"
+  },
+  {
+    "name": "Berlin",
+    "zone": "Europe/Berlin"
+  },
+  {
+    "name": "Buenos Aires",
+    "zone": "America/Argentina/Buenos_Aires"
+  },
+  {
+    "name": "Chicago",
+    "zone": "America/Chicago"
+  },
+  {
+    "name": "Dubai",
+    "zone": "Asia/Dubai"
+  },
+  {
+    "name": "Kathmandu",
+    "zone": "Asia/Kathmandu"
+  },
+  {
+    "name": "Kolkata",
+    "zone": "Asia/Kolkata"
+  },
+  {
+    "name": "London",
+    "zone": "Europe/London"
+  },
+  {
+    "name": "Los Angeles",
+    "zone": "America/Los_Angeles"
+  },
+  {
+    "name": "Lord Howe Island",
+    "zone": "Australia/Lord_Howe"
+  },
+  {
+    "name": "New York",
+    "zone": "America/New_York"
+  },
+  {
+    "name": "Nairobi",
+    "zone": "Africa/Nairobi"
+  },
+  {
+    "name": "Paris",
+    "zone": "Europe/Paris"
+  },
+  {
+    "name": "São Paulo",
+    "zone": "America/Sao_Paulo"
+  },
+  {
+    "name": "Singapore",
+    "zone": "Asia/Singapore"
+  },
+  {
+    "name": "St. John's",
+    "zone": "America/St_Johns"
+  },
+  {
+    "name": "Sydney",
+    "zone": "Australia/Sydney"
+  },
+  {
+    "name": "Tokyo",
+    "zone": "Asia/Tokyo"
+  },
+  {
+    "name": "UTC",
+    "zone": "UTC"
+  }
+]

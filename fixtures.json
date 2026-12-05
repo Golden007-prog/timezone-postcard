@@ -1,0 +1,116 @@
+[
+  {
+    "id": "ocean-crossing",
+    "title": "Ocean crossing book club",
+    "instant": "2024-12-14T16:30Z",
+    "zones": [
+      "America/Los_Angeles",
+      "Europe/London",
+      "Asia/Kolkata",
+      "Asia/Tokyo"
+    ],
+    "expected": [
+      [
+        "2024-12-14",
+        "08:30",
+        "UTC-08:00"
+      ],
+      [
+        "2024-12-14",
+        "16:30",
+        "UTC"
+      ],
+      [
+        "2024-12-14",
+        "22:00",
+        "UTC+05:30"
+      ],
+      [
+        "2024-12-15",
+        "01:30",
+        "UTC+09:00"
+      ]
+    ]
+  },
+  {
+    "id": "fall-first",
+    "title": "Autumn clock change · first 01:30",
+    "instant": "2024-11-03T05:30Z",
+    "zones": [
+      "America/New_York",
+      "UTC",
+      "Europe/Berlin"
+    ],
+    "expected": [
+      [
+        "2024-11-03",
+        "01:30",
+        "UTC-04:00"
+      ],
+      [
+        "2024-11-03",
+        "05:30",
+        "UTC"
+      ],
+      [
+        "2024-11-03",
+        "06:30",
+        "UTC+01:00"
+      ]
+    ]
+  },
+  {
+    "id": "fall-second",
+    "title": "Autumn clock change · second 01:30",
+    "instant": "2024-11-03T06:30Z",
+    "zones": [
+      "America/New_York",
+      "UTC",
+      "Europe/Berlin"
+    ],
+    "expected": [
+      [
+        "2024-11-03",
+        "01:30",
+        "UTC-05:00"
+      ],
+      [
+        "2024-11-03",
+        "06:30",
+        "UTC"
+      ],
+      [
+        "2024-11-03",
+        "07:30",
+        "UTC+01:00"
+      ]
+    ]
+  },
+  {
+    "id": "midnight-sketch",
+    "title": "Midnight sketch exchange",
+    "instant": "2024-06-17T18:30Z",
+    "zones": [
+      "Asia/Kathmandu",
+      "Australia/Adelaide",
+      "America/St_Johns"
+    ],
+    "expected": [
+      [
+        "2024-06-18",
+        "00:15",
+        "UTC+05:45"
+      ],
+      [
+        "2024-06-18",
+        "04:00",
+        "UTC+09:30"
+      ],
+      [
+        "2024-06-17",
+        "16:00",
+        "UTC-02:30"
+      ]
+    ]
+  }
+]

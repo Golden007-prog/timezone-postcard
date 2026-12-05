@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#eee9f6"><title>Timezone Postcard · One meeting in many cities</title><link rel="stylesheet" href="style.css"></head><body>
+<header><a class="brand" href="./"><span aria-hidden="true">✉</span> Timezone Postcard</a><a href="https://github.com/Golden007-prog/timezone-postcard">GitHub ↗</a></header>
+<main><section class="intro"><h1>One meeting.<br><em>Local time for everyone.</em></h1><p>Pick a UTC instant and the places joining you. Send a postcard with the date, clock time and offset for every stop.</p></section>
+<div class="desk"><section class="compose"><h2>Compose</h2><label for="title">Meeting title</label><input id="title" maxlength="80" type="text">
+<label for="instant">Date and time in UTC</label><input type="datetime-local" id="instant" step="60" min="1900-01-01T00:00" max="2100-12-31T23:59"><small>This field always uses UTC (+00:00).</small>
+<label for="city">Add a destination</label><div class="inline"><input id="city" list="cities" placeholder="City or IANA zone" autocomplete="off"><datalist id="cities"></datalist><button id="add" type="button">Add</button></div><ul id="selected" aria-label="Selected destinations"></ul>
+<label for="examples">Load an example</label><select id="examples"><option value="">Choose a sample postcard</option></select>
+</section><section aria-label="Postcard preview and sharing" class="send"><article class="postcard"><div class="airmail" aria-hidden="true"></div><div class="paper"><div class="mast"><span>TIMEZONE POSTCARD</span><div class="stamp" aria-hidden="true">✈</div></div><h2 id="card-title"></h2><p id="card-instant"></p><div id="stops"></div></div></article>
+<div class="actions"><button id="copy" type="button">Copy postcard</button><button id="share" type="button">Copy share link</button></div><p id="message" role="status"></p><div id="manual" hidden><label for="manual-text">Select and copy</label><textarea id="manual-text" readonly rows="4"></textarea></div></section></div></main>
+<footer><span>Timezone Postcard</span><a href="https://github.com/Golden007-prog/timezone-postcard/blob/main/CONTRIBUTING.md">Add a city or clock-change example ↗</a></footer><script type="module" src="app.mjs"></script></body></html>
